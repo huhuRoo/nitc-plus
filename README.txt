@@ -1,0 +1,2 @@
+NITC+ Dashboard 0.1.0
+Publish index.html, style.css and app.js in a GitHub Pages repository root. Settings > Pages > Deploy from a branch > main / root. Login with existing Supabase account. No service key required. Session is memory-only; reload requires login. Leaflet and OpenStreetMap tiles require internet. Public hosting exposes source code, not database rows (RLS). Do not commit credentials. Browser integration not yet tested.
