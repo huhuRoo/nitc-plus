@@ -11,3 +11,5 @@ body{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh;gap
 #agentProfile h1{font-size:30px;margin:18px 0 6px}#agentProfile h2,#agentProfile h3{margin:28px 0 12px}.profile-medals{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.profile-table{overflow:auto}.profile-table th{position:static}#agentProfile>p{color:#aaa}main{justify-self:stretch;margin:0;max-width:none}body{align-items:start}
 
 .agent-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+
+.agent-job{background:#19191c;border:1px solid #38383e;border-radius:10px;padding:14px;margin:12px 0}.agent-job h3{margin:0 0 10px!important}.agent-job progress{width:100%;accent-color:#a78bfa;height:12px}.agent-job-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.agent-job small{display:block;color:#aaa;margin:8px 0}.agent-job button{margin-top:8px}
