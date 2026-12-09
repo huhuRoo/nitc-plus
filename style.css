@@ -23,3 +23,5 @@ body{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh;gap
 .target-scan-results{max-height:240px;overflow:auto}.target-scan-results p{margin:5px 0}.target-scan-results small{color:#aaa}
 
 .portal-search-fields input{width:min(100%,320px);flex:1 1 200px}.portal-search-fields button{flex:0 0 auto}
+
+.basemap-settings{margin:8px 0 12px}.basemap-settings summary{cursor:pointer}.basemap-settings .portal-search-fields{display:flex;flex-wrap:wrap;gap:8px}#map.carto-dark{background:#242424}#map.carto-dark .leaflet-control-zoom a,#map.carto-dark .leaflet-popup-content-wrapper,#map.carto-dark .leaflet-popup-tip{background:#27272c;color:#eee}#map.carto-dark .leaflet-control-attribution{background:rgba(25,25,25,.85);color:#ccc}#map.carto-dark .leaflet-control-attribution a{color:#a7c7ef}
