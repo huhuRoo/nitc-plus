@@ -23,5 +23,10 @@ for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{if(locatio
 
 (async()=>{try{const raw=localStorage.getItem(sessionKey);if(!raw)return;session=JSON.parse(raw);await renew();showApp();await load()}catch(e){session=null;localStorage.removeItem(sessionKey);status('Войдите заново')}})();
 
+// Refresh the overview on committed extension writes; coalesce frequent notices.
+let actualNoticeTimer=null,actualNoticePending=false,actualRefreshRunning=false,lastActualRefresh=0;
+function scheduleActualOverview(){if(!session||!actualNoticePending||tab!=='overview'||document.hidden||actualRefreshRunning||actualNoticeTimer)return;actualNoticeTimer=setTimeout(async()=>{actualNoticeTimer=null;if(!session||tab!=='overview'||document.hidden)return;actualNoticePending=false;actualRefreshRunning=true;lastActualRefresh=Date.now();try{await load()}finally{actualRefreshRunning=false;if(actualNoticePending)scheduleActualOverview()}},Math.max(1000,15000-(Date.now()-lastActualRefresh)))}
+window.addEventListener('np-actual-commit',e=>{if(!session)return;try{const v=JSON.parse(e.detail);if(!v?.at||!v.runId)return;actualNoticePending=true;detailLoaded=false;if(tab!=='overview')status('Новые данные сохранены. Нажмите «Синхронизация с БД» для обновления списка.');scheduleActualOverview()}catch{}});
+document.addEventListener('visibilitychange',scheduleActualOverview);window.addEventListener('hashchange',scheduleActualOverview);
 const collapse=$('collapse');function sidebarState(v){document.body.classList.toggle('sidebar-collapsed',v);collapse.setAttribute('aria-expanded',String(!v));collapse.title=v?'Развернуть меню':'Свернуть меню';collapse.setAttribute('aria-label',collapse.title);requestAnimationFrame(()=>map?.invalidateSize())}
 let collapsed=localStorage.getItem('nitc.sidebar.collapsed')==='true';sidebarState(collapsed);collapse.onclick=()=>{collapsed=!collapsed;localStorage.setItem('nitc.sidebar.collapsed',String(collapsed));sidebarState(collapsed)};
